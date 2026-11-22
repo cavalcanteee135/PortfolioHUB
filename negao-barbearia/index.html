@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Negão Barbearia | Tradição, Estilo e Excelência</title>
+  <meta name="description" content="Negão Barbearia: cortes clássicos e modernos, barba com toalha quente e atendimento premium. Agende seu horário online em segundos.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Negão Barbearia | Tradição, Estilo e Excelência">
+  <meta property="og:description" content="Muito mais que um corte de cabelo. Agende online e viva a experiência Negão Barbearia.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+
+  <!-- Tailwind CSS (CDN: ideal para protótipo; em produção, compile com o Tailwind CLI) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0b0a09',
+              dark: '#141210',
+              card: '#1c1917',
+              cardHover: '#26221f',
+              gold: '#c59b27',
+              goldLight: '#e5be53',
+              border: 'rgba(197, 155, 39, 0.25)',
+              borderHover: 'rgba(197, 155, 39, 0.6)',
+              muted: '#a1998e',
+              text: '#f5f2eb'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Dados estruturados para o Google (negócio local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "Negão Barbearia",
+    "address": { "@type": "PostalAddress", "streetAddress": "Rua das Tesouras, 123", "addressLocality": "Centro", "addressCountry": "BR" },
+    "openingHours": "Mo-Sa 09:00-20:00",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "500" }
+  }
+  </script>
+
+  <style>
+    :root { --header-h: 5rem; }
+    html { scroll-padding-top: var(--header-h); }
+    body { background-color: #0b0a09; color: #f5f2eb; }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #e5be53 0%, #c59b27 50%, #997415 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-glow { box-shadow: 0 0 25px -5px rgba(197, 155, 39, 0.3); }
+
+    .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #c59b27 #141210; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #141210; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #c59b27; border-radius: 4px; }
+
+    /* Foco visível para navegação por teclado */
+    :focus-visible { outline: 2px solid #e5be53; outline-offset: 3px; border-radius: 6px; }
+
+    /* Ícone do calendário nativo legível no tema escuro */
+    input[type="date"] { color-scheme: dark; }
+
+    /* Animação de entrada ao rolar */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .step-panel { animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-black">
+
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] bg-brand-gold text-black px-4 py-2 rounded-lg font-semibold">
+    Pular para o conteúdo
+  </a>
+
+  <!-- CABEÇALHO -->
+  <header class="sticky top-0 z-50 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="font-heading text-xl sm:text-2xl md:text-3xl tracking-wider font-bold whitespace-nowrap">
+        NEGÃO <span class="gold-gradient-text">BARBEARIA</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide uppercase text-brand-muted">
+        <a href="#inicio" class="nav-link hover:text-brand-gold transition-colors">Início</a>
+        <a href="#sobre" class="nav-link hover:text-brand-gold transition-colors">Sobre</a>
+        <a href="#agendamento" class="nav-link hover:text-brand-gold transition-colors">Agendar</a>
+        <a href="#equipe" class="nav-link hover:text-brand-gold transition-colors">Equipe</a>
+        <a href="#avaliacoes" class="nav-link hover:text-brand-gold transition-colors">Avaliações</a>
+        <a href="#contato" class="nav-link hover:text-brand-gold transition-colors">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#agendamento" class="hidden sm:inline-block bg-gradient-to-r from-brand-gold to-brand-goldLight text-black font-semibold text-xs md:text-sm px-6 py-2.5 rounded-full hover:brightness-110 transition-all hover:-translate-y-0.5 gold-glow uppercase tracking-wider">
+          Agendar Horário
+        </a>
+        <button id="menuToggle" type="button" class="lg:hidden w-11 h-11 flex items-center justify-center rounded-lg border border-brand-border text-brand-text" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU MOBILE -->
+    <nav id="mobileMenu" aria-label="Navegação mobile" class="lg:hidden hidden border-t border-brand-border bg-brand-dark">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col text-sm font-medium uppercase tracking-wide text-brand-muted">
+        <a href="#inicio" class="py-3 border-b border-brand-border/30 hover:text-brand-gold">Início</a>
+        <a href="#sobre" class="py-3 border-b border-brand-border/30 hover:text-brand-gold">Sobre</a>
+        <a href="#agendamento" class="py-3 border-b border-brand-border/30 hover:text-brand-gold">Agendar</a>
+        <a href="#equipe" class="py-3 border-b border-brand-border/30 hover:text-brand-gold">Equipe</a>
+        <a href="#avaliacoes" class="py-3 border-b border-brand-border/30 hover:text-brand-gold">Avaliações</a>
+        <a href="#contato" class="py-3 hover:text-brand-gold">Contato</a>
+        <a href="#agendamento" class="mt-3 text-center bg-gradient-to-r from-brand-gold to-brand-goldLight text-black font-bold py-3 rounded-xl">Agendar Horário</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+  <!-- HERO -->
+  <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-brand-gold/10 via-brand-dark/60 to-brand-black" aria-hidden="true"></div>
+    <div class="relative max-w-4xl mx-auto text-center z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs font-semibold text-brand-gold mb-6 uppercase tracking-widest">
+        <span aria-hidden="true">💈</span> O Verdadeiro Padrão Premium
+      </div>
+      <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-none">
+        ESTILO NÃO SE DISCUTE. <br>
+        <span class="gold-gradient-text">SE CONSTRÓI.</span>
+      </h1>
+      <p class="text-brand-muted text-base md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        Muito mais que um corte de cabelo. Oferecemos uma experiência completa de cuidado masculino com precisão, alto padrão e atendimento exclusivo.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#agendamento" class="w-full sm:w-auto bg-gradient-to-r from-brand-gold to-brand-goldLight text-black font-bold px-8 py-4 rounded-xl hover:brightness-110 transition-all gold-glow uppercase tracking-wider text-sm">
+          Agendar Meu Atendimento
+        </a>
+        <a href="#sobre" class="w-full sm:w-auto bg-brand-card border border-brand-border text-brand-text font-semibold px-8 py-4 rounded-xl hover:bg-brand-cardHover hover:border-brand-gold transition-all text-sm uppercase tracking-wider">
+          Conhecer a Barbearia
+        </a>
+      </div>
+
+      <!-- ESTATÍSTICAS -->
+      <dl class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t border-brand-border/40">
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs text-brand-muted uppercase tracking-wider mt-1">Clientes Atendidos</dt>
+          <dd class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">+<span class="counter" data-target="10000">10.000</span></dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs text-brand-muted uppercase tracking-wider mt-1">Satisfação Garantida</dt>
+          <dd class="font-heading text-3xl md:text-4xl font-bold text-brand-gold"><span class="counter" data-target="100">100</span>%</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs text-brand-muted uppercase tracking-wider mt-1">Anos de Tradição</dt>
+          <dd class="font-heading text-3xl md:text-4xl font-bold text-brand-gold"><span class="counter" data-target="12">12</span>+</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="text-xs text-brand-muted uppercase tracking-wider mt-1">Avaliação no Google</dt>
+          <dd class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">4,9 <span aria-hidden="true">★</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="py-24 bg-brand-dark border-y border-brand-border/30 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center reveal">
+      <div class="space-y-6">
+        <p class="text-xs uppercase tracking-widest font-bold text-brand-gold">Nossa Essência</p>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold">
+          A TRADIÇÃO DA NAVALHA COM O <span class="gold-gradient-text">CONFORTO MODERNO</span>
+        </h2>
+        <p class="text-brand-muted leading-relaxed">
+          Na <strong class="text-brand-text">Negão Barbearia</strong>, cada detalhe é pensado para proporcionar um refúgio do dia a dia. Aqui, você encontra mestres barbeiros especializados nas melhores técnicas de corte, barba com toalha quente e tratamentos capilares completos.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 pt-4">
+          <div class="p-4 rounded-xl bg-brand-card border border-brand-border/40">
+            <div class="text-2xl mb-1" aria-hidden="true">☕</div>
+            <h3 class="font-bold text-sm text-brand-text mb-1">Cerveja &amp; Café Cortesia</h3>
+            <p class="text-xs text-brand-muted">Aproveite nosso bar enquanto aguarda ou realiza seu serviço.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-card border border-brand-border/40">
+            <div class="text-2xl mb-1" aria-hidden="true">🎯</div>
+            <h3 class="font-bold text-sm text-brand-text mb-1">Pontualidade Rigorosa</h3>
+            <p class="text-xs text-brand-muted">Respeitamos o seu tempo com agendamentos precisos.</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="aspect-square rounded-2xl bg-gradient-to-tr from-brand-gold/20 to-transparent border border-brand-border p-3">
+          <div class="w-full h-full rounded-xl bg-brand-card flex flex-col items-center justify-center p-8 text-center border border-brand-border/30">
+            <div class="text-7xl mb-4" aria-hidden="true">💈</div>
+            <p class="font-heading text-3xl font-bold text-brand-text mb-2">NEGÃO BARBEARIA</p>
+            <address class="not-italic text-brand-muted text-sm">Rua das Tesouras, 123 - Centro</address>
+            <p class="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-brand-black rounded-full border border-brand-border text-xs text-brand-gold font-semibold">
+              <span id="openStatusDot" class="w-2 h-2 rounded-full bg-brand-muted" aria-hidden="true"></span>
+              <span>Seg a Sáb • 09:00 - 20:00</span>
+              <span id="openStatus" class="text-brand-text"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDAMENTO -->
+  <section id="agendamento" class="py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-gold">Agendamento Online</p>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mt-2">RESERVE SEU HORÁRIO EM SEGUNDOS</h2>
+      <p class="text-brand-muted text-sm md:text-base mt-2">Escolha o serviço, o barbeiro de sua preferência e confirme o dia.</p>
+    </div>
+
+    <!-- INDICADOR DE ETAPAS -->
+    <ol class="flex items-center justify-between max-w-xs mx-auto mb-12" aria-label="Etapas do agendamento">
+      <li class="flex flex-col items-center step-item" data-step="1">
+        <span class="step-dot w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all">1</span>
+        <span class="step-label text-[11px] font-medium mt-2">Serviço</span>
+      </li>
+      <li class="flex-1 h-[2px] bg-brand-border mx-2 -mt-6" aria-hidden="true"></li>
+      <li class="flex flex-col items-center step-item" data-step="2">
+        <span class="step-dot w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all">2</span>
+        <span class="step-label text-[11px] font-medium mt-2">Profissional</span>
+      </li>
+      <li class="flex-1 h-[2px] bg-brand-border mx-2 -mt-6" aria-hidden="true"></li>
+      <li class="flex flex-col items-center step-item" data-step="3">
+        <span class="step-dot w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all">3</span>
+        <span class="step-label text-[11px] font-medium mt-2">Horário</span>
+      </li>
+    </ol>
+
+    <div id="bookingCard" class="bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6 md:p-10 shadow-2xl" tabindex="-1">
+
+      <!-- ETAPA 1 -->
+      <div id="step1" class="step-panel space-y-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <h3 class="font-heading text-2xl font-bold text-brand-text">1. Selecione o Serviço</h3>
+          <span id="popularTag" class="text-xs text-brand-gold bg-brand-gold/10 border border-brand-border px-3 py-1 rounded-full">★ Exibindo os mais pedidos</span>
+        </div>
+
+        <div class="relative">
+          <label for="searchInput" class="sr-only">Pesquisar serviço</label>
+          <input id="searchInput" type="search" autocomplete="off"
+            placeholder="Pesquise (ex: Degradê, Toalha quente, Coloração)..."
+            class="w-full bg-brand-dark border border-brand-border rounded-xl px-5 py-4 pl-12 text-sm text-brand-text placeholder-brand-muted focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all">
+          <svg class="w-5 h-5 text-brand-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <div id="servicesGrid" role="list" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[420px] overflow-y-auto pr-2 custom-scrollbar"></div>
+        <p id="noResults" class="hidden text-center text-sm text-brand-muted py-8">
+          Nenhum serviço encontrado. Tente outro termo ou <a href="#contato" class="text-brand-gold underline">fale conosco</a>.
+        </p>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div id="step2" class="step-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" data-go-step="1" class="text-xs text-brand-muted hover:text-brand-gold flex items-center gap-1 transition-colors">
+            ← Voltar para Serviços
+          </button>
+          <span class="text-xs text-brand-gold">Serviço: <strong id="selectedSvcLabel" class="text-brand-text">--</strong></span>
+        </div>
+        <h3 class="font-heading text-2xl font-bold text-brand-text text-center">2. Escolha o Profissional</h3>
+        <p class="text-center text-xs text-brand-muted">Selecione quem irá cuidar do seu visual hoje.</p>
+        <div id="barbersGrid" role="list" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- ETAPA 3 -->
+      <div id="step3" class="step-panel hidden space-y-6">
+        <div id="step3Header" class="flex items-center justify-between">
+          <button type="button" data-go-step="2" class="text-xs text-brand-muted hover:text-brand-gold flex items-center gap-1 transition-colors">
+            ← Voltar para Profissionais
+          </button>
+        </div>
+
+        <form id="bookingForm" class="space-y-5" novalidate>
+          <!-- RESUMO -->
+          <div class="bg-brand-dark p-5 rounded-xl border border-brand-border/60 grid sm:grid-cols-3 gap-4 text-sm">
+            <div>
+              <span class="text-xs text-brand-muted block">Serviço</span>
+              <span id="summarySvc" class="font-bold text-brand-gold">--</span>
+            </div>
+            <div>
+              <span class="text-xs text-brand-muted block">Barbeiro</span>
+              <span id="summaryBarber" class="font-bold text-brand-gold">--</span>
+            </div>
+            <div>
+              <span class="text-xs text-brand-muted block">Valor / Duração</span>
+              <span id="summaryPrice" class="font-bold text-brand-gold">--</span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="userName" class="block text-xs text-brand-muted mb-1 font-medium">Seu Nome Completo</label>
+              <input id="userName" name="name" type="text" autocomplete="name" required minlength="3" placeholder="Ex: Gabriel Santos"
+                class="field w-full bg-brand-dark border border-brand-border rounded-xl p-3 text-sm text-brand-text focus:outline-none focus:border-brand-gold">
+              <p class="error-msg hidden text-xs text-red-400 mt-1" data-for="userName">Informe seu nome (mín. 3 letras).</p>
+            </div>
+            <div>
+              <label for="userPhone" class="block text-xs text-brand-muted mb-1 font-medium">WhatsApp (com DDD)</label>
+              <input id="userPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="(11) 99999-8888" maxlength="15"
+                class="field w-full bg-brand-dark border border-brand-border rounded-xl p-3 text-sm text-brand-text focus:outline-none focus:border-brand-gold">
+              <p class="error-msg hidden text-xs text-red-400 mt-1" data-for="userPhone">Informe um WhatsApp válido com DDD.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="userDate" class="block text-xs text-brand-muted mb-1 font-medium">Data do Atendimento</label>
+            <input id="userDate" name="date" type="date" required
+              class="field w-full sm:w-1/2 bg-brand-dark border border-brand-border rounded-xl p-3 text-sm text-brand-text focus:outline-none focus:border-brand-gold">
+            <p class="error-msg hidden text-xs text-red-400 mt-1" data-for="userDate">Escolha uma data válida (segunda a sábado).</p>
+          </div>
+
+          <fieldset>
+            <legend class="block text-xs text-brand-muted mb-2 font-medium">Horário Disponível</legend>
+            <div id="timeSlots" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2">
+              <p class="col-span-full text-xs text-brand-muted">Selecione uma data para ver os horários.</p>
+            </div>
+            <p class="error-msg hidden text-xs text-red-400 mt-2" data-for="timeSlots">Escolha um horário.</p>
+          </fieldset>
+
+          <div>
+            <label for="userNotes" class="block text-xs text-brand-muted mb-1 font-medium">Observações <span class="opacity-60">(opcional)</span></label>
+            <textarea id="userNotes" name="notes" rows="2" maxlength="200" placeholder="Ex: quero manter o volume em cima"
+              class="w-full bg-brand-dark border border-brand-border rounded-xl p-3 text-sm text-brand-text focus:outline-none focus:border-brand-gold resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-brand-gold to-brand-goldLight text-black font-bold py-4 rounded-xl hover:brightness-110 transition-all gold-glow uppercase tracking-wider text-sm">
+            Finalizar Agendamento pelo WhatsApp
+          </button>
+        </form>
+
+        <!-- SUCESSO -->
+        <div id="bookingSuccess" class="hidden text-center py-10 space-y-4" role="status" aria-live="polite">
+          <div class="w-16 h-16 bg-brand-gold/20 border border-brand-gold rounded-full flex items-center justify-center mx-auto text-3xl text-brand-gold" aria-hidden="true">✓</div>
+          <h4 class="font-heading text-3xl font-bold text-brand-text">SOLICITAÇÃO ENVIADA!</h4>
+          <p class="text-brand-muted text-sm max-w-md mx-auto">
+            Abrimos o WhatsApp com os dados do seu agendamento. Basta enviar a mensagem — confirmaremos o horário em instantes.
+          </p>
+          <p class="text-xs text-brand-muted">O WhatsApp não abriu? <a id="whatsFallback" href="#" target="_blank" rel="noopener" class="text-brand-gold underline">Clique aqui</a>.</p>
+          <button type="button" id="resetBtn" class="inline-block mt-4 text-xs font-bold text-brand-gold underline uppercase tracking-wider">
+            Realizar outro agendamento
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section id="equipe" class="py-24 bg-brand-dark border-t border-brand-border/30 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-gold">Especialistas</p>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold mt-2">NOSSA EQUIPE DE MESTRES</h2>
+        <p class="text-brand-muted text-sm mt-2">Profissionais qualificados para entregar o melhor acabamento.</p>
+      </div>
+      <!-- Gerado via JS a partir do mesmo array usado no agendamento -->
+      <div id="teamGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section id="avaliacoes" class="py-24 px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-gold">Depoimentos</p>
+      <h2 class="font-heading text-4xl md:text-5xl font-bold mt-2">O QUE NOSSOS CLIENTES DIZEM</h2>
+      <p class="text-brand-muted text-sm mt-2">Nota média <strong class="text-brand-text">4,9</strong> no Google.</p>
+    </div>
+    <div id="reviewsGrid" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="py-24 bg-brand-dark border-t border-brand-border/30 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start reveal">
+      <div class="space-y-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-brand-gold">Contato</p>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold">VENHA NOS <span class="gold-gradient-text">VISITAR</span></h2>
+        <ul class="space-y-4 text-sm">
+          <li class="flex gap-3">
+            <span class="text-brand-gold" aria-hidden="true">📍</span>
+            <address class="not-italic text-brand-muted">Rua das Tesouras, 123 - Centro</address>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-brand-gold" aria-hidden="true">🕘</span>
+            <span class="text-brand-muted">Segunda a Sábado, das 09:00 às 20:00<br>Domingo: fechado</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-brand-gold" aria-hidden="true">💬</span>
+            <a id="contactWhats" href="#" target="_blank" rel="noopener" class="text-brand-muted hover:text-brand-gold">WhatsApp: (11) 99999-8888</a>
+          </li>
+          <li class="flex gap-3">
+            <span class="text-brand-gold" aria-hidden="true">📸</span>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" class="text-brand-muted hover:text-brand-gold">@negaobarbearia</a>
+          </li>
+        </ul>
+        <a href="#agendamento" class="inline-block bg-gradient-to-r from-brand-gold to-brand-goldLight text-black font-bold px-8 py-4 rounded-xl hover:brightness-110 transition-all gold-glow uppercase tracking-wider text-sm">
+          Agendar Agora
+        </a>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-brand-border aspect-video bg-brand-card">
+        <iframe title="Mapa da Negão Barbearia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          class="w-full h-full grayscale contrast-125 opacity-80"
+          src="https://www.google.com/maps?q=Rua+das+Tesouras+123&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-brand-border/40 py-10 px-6 text-center text-xs text-brand-muted">
+    <p class="font-heading text-lg tracking-wider text-brand-text mb-2">NEGÃO <span class="gold-gradient-text">BARBEARIA</span></p>
+    <p>© <span id="year"></span> Negão Barbearia. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a id="floatWhats" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-110 transition-transform"
+    style="margin-bottom: env(safe-area-inset-bottom);">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 01-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 01-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 016.68 2.77 9.38 9.38 0 012.76 6.68c0 5.21-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0012.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 005.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
+  </a>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ===================== CONFIGURAÇÃO ===================== */
+    const CONFIG = {
+      whatsapp: '5511999998888',   // número da barbearia (DDI + DDD + número)
+      openHour: 9,
+      closeHour: 20,
+      slotMinutes: 30,
+      closedWeekdays: [0],         // 0 = domingo
+    };
+
+    const SERVICES = [
+      { id: 'corte',       name: 'Corte Clássico',            price: 50,  duration: 40, icon: '✂️', popular: true,  tags: 'tesoura social tradicional' },
+      { id: 'degrade',     name: 'Degradê / Fade',            price: 55,  duration: 45, icon: '🔥', popular: true,  tags: 'degrade fade navalhado low mid high' },
+      { id: 'barba',       name: 'Barba com Toalha Quente',   price: 40,  duration: 30, icon: '🧔', popular: true,  tags: 'barbear barba toalha quente navalha' },
+      { id: 'combo',       name: 'Combo Corte + Barba',       price: 85,  duration: 70, icon: '👑', popular: true,  tags: 'combo completo corte barba' },
+      { id: 'pezinho',     name: 'Acabamento / Pezinho',      price: 20,  duration: 15, icon: '📏', popular: false, tags: 'pezinho contorno acabamento' },
+      { id: 'sobrancelha', name: 'Sobrancelha na Navalha',    price: 15,  duration: 10, icon: '👁️', popular: false, tags: 'sobrancelha navalha' },
+      { id: 'coloracao',   name: 'Coloração / Luzes',         price: 90,  duration: 60, icon: '🎨', popular: false, tags: 'coloracao tintura luzes nevou platinado' },
+      { id: 'hidratacao',  name: 'Hidratação Capilar',        price: 45,  duration: 30, icon: '💧', popular: false, tags: 'hidratacao tratamento capilar' },
+      { id: 'infantil',    name: 'Corte Infantil',            price: 40,  duration: 30, icon: '🧒', popular: true,  tags: 'infantil kids crianca' },
+      { id: 'pigmentacao', name: 'Pigmentação de Barba',      price: 35,  duration: 25, icon: '🖌️', popular: false, tags: 'pigmentacao barba falhas' },
+    ];
+
+    const BARBERS = [
+      { id: 'carlos', name: 'Carlos Silva',  initials: 'CS', role: 'Fundador & Master Barber',   bio: 'Especialista em visagismo masculino e cortes clássicos na tesoura.' },
+      { id: 'lucas',  name: 'Lucas Andrade', initials: 'LA', role: 'Especialista em Barba',      bio: 'Mestre na terapia com toalha quente e alinhamento de barba.' },
+      { id: 'rafael', name: 'Rafael Costa',  initials: 'RC', role: 'Cortes Modernos & Fade',     bio: 'Referência em degradês perfeitos e tendências urbanas.' },
+      { id: 'bruno',  name: 'Bruno Lima',    initials: 'BL', role: 'Atendimento Infantil & Kids', bio: 'Paciência e técnica impecável para o público infantil e jovem.' },
+    ];
+
+    const REVIEWS = [
+      { name: 'Marcos V.',  text: 'Melhor degradê da cidade. Ambiente top, cerveja gelada e atendimento pontual.', stars: 5 },
+      { name: 'Thiago R.',  text: 'A barba com toalha quente é outro nível. Saí renovado. Virei cliente fiel.',    stars: 5 },
+      { name: 'Fernanda L.', text: 'Levei meu filho com o Bruno e ele amou. Paciência e cuidado do início ao fim.', stars: 5 },
+    ];
+
+    /* ===================== UTILITÁRIOS ===================== */
+    const $  = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const pad = (n) => String(n).padStart(2, '0');
+    const toISODate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const escapeHTML = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const waLink = (msg = '') => `https://wa.me/${CONFIG.whatsapp}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
+
+    const state = { step: 1, service: null, barber: null, time: null };
+
+    /* ===================== MENU MOBILE ===================== */
+    const menuToggle = $('#menuToggle');
+    const mobileMenu = $('#mobileMenu');
+    const setMenu = (open) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      $('#menuIconOpen').classList.toggle('hidden', open);
+      $('#menuIconClose').classList.toggle('hidden', !open);
+    };
+    menuToggle.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+    $$('a', mobileMenu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+    /* ===================== ETAPA 1: SERVIÇOS ===================== */
+    const servicesGrid = $('#servicesGrid');
+    const searchInput = $('#searchInput');
+
+    function cardClasses(selected) {
+      return `w-full text-left p-4 rounded-xl border transition-all ${
+        selected ? 'border-brand-gold bg-brand-gold/10 gold-glow' : 'border-brand-border bg-brand-dark hover:border-brand-borderHover hover:bg-brand-cardHover'
+      }`;
+    }
+
+    function renderServices() {
+      const q = normalize(searchInput.value);
+      const list = q
+        ? SERVICES.filter((s) => normalize(`${s.name} ${s.tags}`).includes(q))
+        : SERVICES.filter((s) => s.popular);
+
+      $('#popularTag').textContent = q ? `${list.length} resultado(s)` : '★ Exibindo os mais pedidos';
+      $('#noResults').classList.toggle('hidden', list.length > 0);
+
+      servicesGrid.innerHTML = list.map((s) => `
+        <div role="listitem">
+          <button type="button" data-service="${s.id}" aria-pressed="${state.service?.id === s.id}" class="${cardClasses(state.service?.id === s.id)}">
+            <span class="text-2xl block mb-2" aria-hidden="true">${s.icon}</span>
+            <span class="font-bold text-sm text-brand-text block">${s.name}</span>
+            <span class="flex items-center justify-between mt-2 text-xs">
+              <span class="text-brand-gold font-semibold">${brl(s.price)}</span>
+              <span class="text-brand-muted">${s.duration} min</span>
+            </span>
+          </button>
+        </div>`).join('');
+    }
+
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderServices, 150);
+    });
+
+    servicesGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-service]');
+      if (!btn) return;
+      state.service = SERVICES.find((s) => s.id === btn.dataset.service);
+      renderServices();
+      goToStep(2);
+    });
+
+    /* ===================== ETAPA 2: BARBEIROS ===================== */
+    const barbersGrid = $('#barbersGrid');
+
+    function renderBarbers() {
+      barbersGrid.innerHTML = [{ id: 'any', name: 'Sem preferência', initials: '★', role: 'Primeiro profissional disponível', bio: 'Atendimento mais rápido.' }, ...BARBERS]
+        .map((b) => `
+        <div role="listitem">
+          <button type="button" data-barber="${b.id}" aria-pressed="${state.barber?.id === b.id}" class="${cardClasses(state.barber?.id === b.id)} flex items-center gap-4">
+            <span class="w-14 h-14 shrink-0 rounded-full bg-brand-gold/20 border border-brand-gold text-brand-gold font-heading text-xl flex items-center justify-center">${b.initials}</span>
+            <span>
+              <span class="font-bold text-brand-text block">${b.name}</span>
+              <span class="text-xs text-brand-gold block">${b.role}</span>
+            </span>
+          </button>
+        </div>`).join('');
+    }
+
+    barbersGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-barber]');
+      if (!btn) return;
+      state.barber = btn.dataset.barber === 'any'
+        ? { id: 'any', name: 'Sem preferência' }
+        : BARBERS.find((b) => b.id === btn.dataset.barber);
+      renderBarbers();
+      goToStep(3);
+    });
+
+    /* ===================== ETAPA 3: DATA / HORA ===================== */
+    const form = $('#bookingForm');
+    const dateInput = $('#userDate');
+    const phoneInput = $('#userPhone');
+    const timeSlots = $('#timeSlots');
+
+    // Data mínima = hoje; máxima = 60 dias
+    const today = new Date();
+    const maxDate = new Date(); maxDate.setDate(today.getDate() + 60);
+    dateInput.min = toISODate(today);
+    dateInput.max = toISODate(maxDate);
+
+    // Máscara de telefone (XX) XXXXX-XXXX
+    phoneInput.addEventListener('input', () => {
+      const d = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+      let out = d;
+      if (d.length > 2) out = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length > 7) out = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+      phoneInput.value = out;
+    });
+
+    const parseDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+
+    function isValidDate(iso) {
+      if (!iso) return false;
+      const d = parseDate(iso);
+      return iso >= dateInput.min && iso <= dateInput.max && !CONFIG.closedWeekdays.includes(d.getDay());
+    }
+
+    function renderSlots() {
+      state.time = null;
+      const iso = dateInput.value;
+      if (!iso) {
+        timeSlots.innerHTML = '<p class="col-span-full text-xs text-brand-muted">Selecione uma data para ver os horários.</p>';
+        return;
+      }
+      if (!isValidDate(iso)) {
+        timeSlots.innerHTML = '<p class="col-span-full text-xs text-red-400">Não atendemos nesta data. Escolha de segunda a sábado.</p>';
+        return;
+      }
+
+      const duration = state.service?.duration ?? CONFIG.slotMinutes;
+      const isToday = iso === toISODate(new Date());
+      const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+      const slots = [];
+      for (let m = CONFIG.openHour * 60; m + duration <= CONFIG.closeHour * 60; m += CONFIG.slotMinutes) {
+        if (isToday && m <= nowMin + 30) continue; // antecedência mínima de 30 min
+        slots.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
+      }
+
+      timeSlots.innerHTML = slots.length
+        ? slots.map((t) => `
+            <button type="button" data-time="${t}" aria-pressed="false"
+              class="slot py-2 rounded-lg border border-brand-border bg-brand-dark text-sm text-brand-text hover:border-brand-gold transition-all">${t}</button>`).join('')
+        : '<p class="col-span-full text-xs text-brand-muted">Sem horários restantes hoje. Escolha outra data.</p>';
+    }
+
+    dateInput.addEventListener('change', () => { renderSlots(); validateField('userDate'); });
+
+    timeSlots.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-time]');
+      if (!btn) return;
+      state.time = btn.dataset.time;
+      $$('.slot', timeSlots).forEach((b) => {
+        const on = b === btn;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('bg-brand-gold', on);
+        b.classList.toggle('text-black', on);
+        b.classList.toggle('font-bold', on);
+        b.classList.toggle('bg-brand-dark', !on);
+        b.classList.toggle('text-brand-text', !on);
+      });
+      showError('timeSlots', false);
+    });
+
+    /* ===================== VALIDAÇÃO ===================== */
+    function showError(id, show) {
+      $(`.error-msg[data-for="${id}"]`)?.classList.toggle('hidden', !show);
+      const el = document.getElementById(id);
+      if (el?.classList.contains('field')) {
+        el.classList.toggle('border-red-400', show);
+        el.setAttribute('aria-invalid', String(show));
+      }
+    }
+
+    const validators = {
+      userName:  () => $('#userName').value.trim().length >= 3,
+      userPhone: () => /^\d{10,11}$/.test(phoneInput.value.replace(/\D/g, '')),
+      userDate:  () => isValidDate(dateInput.value),
+      timeSlots: () => Boolean(state.time),
+    };
+
+    function validateField(id) {
+      const ok = validators[id]();
+      showError(id, !ok);
+      return ok;
+    }
+
+    ['userName', 'userPhone'].forEach((id) =>
+      document.getElementById(id).addEventListener('blur', () => validateField(id)));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const results = Object.keys(validators).map((id) => [id, validateField(id)]);
+      const firstInvalid = results.find(([, ok]) => !ok);
+      if (firstInvalid) {
+        const el = document.getElementById(firstInvalid[0]);
+        (el.matches('input') ? el : el.querySelector('button') || el).focus?.();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const dateBR = parseDate(dateInput.value).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+      const notes = $('#userNotes').value.trim();
+      const msg = [
+        '💈 *Novo agendamento - Negão Barbearia*',
+        '',
+        `👤 *Nome:* ${$('#userName').value.trim()}`,
+        `📱 *WhatsApp:* ${phoneInput.value}`,
+        `✂️ *Serviço:* ${state.service.name} (${brl(state.service.price)})`,
+        `💇 *Barbeiro:* ${state.barber.name}`,
+        `📅 *Data:* ${dateBR}`,
+        `🕘 *Horário:* ${state.time}`,
+        notes ? `📝 *Obs.:* ${notes}` : null,
+      ].filter((l) => l !== null).join('\n');
+
+      const link = waLink(msg);
+      window.open(link, '_blank', 'noopener');
+      $('#whatsFallback').href = link;
+
+      form.classList.add('hidden');
+      $('#step3Header').classList.add('hidden');
+      $('#bookingSuccess').classList.remove('hidden');
+    });
+
+    /* ===================== NAVEGAÇÃO ENTRE ETAPAS ===================== */
+    function updateStepIndicator() {
+      $$('.step-item').forEach((item) => {
+        const n = Number(item.dataset.step);
+        const dot = $('.step-dot', item);
+        const label = $('.step-label', item);
+        const active = n === state.step;
+        const done = n < state.step;
+        dot.className = `step-dot w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm transition-all ${
+          active ? 'border-brand-gold bg-brand-gold text-black shadow-md shadow-brand-gold/20'
+          : done ? 'border-brand-gold bg-brand-gold/20 text-brand-gold'
+          : 'border-brand-border bg-brand-card text-brand-muted'}`;
+        dot.textContent = done ? '✓' : n;
+        label.className = `step-label text-[11px] font-medium mt-2 ${active || done ? 'text-brand-gold' : 'text-brand-muted'}`;
+        if (active) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+      });
+    }
+
+    function goToStep(n) {
+      if (n >= 2 && !state.service) n = 1;
+      if (n >= 3 && !state.barber) n = 2;
+      state.step = n;
+
+      [1, 2, 3].forEach((i) => $(`#step${i}`).classList.toggle('hidden', i !== n));
+
+      if (n === 2) {
+        $('#selectedSvcLabel').textContent = state.service.name;
+        renderBarbers();
+      }
+      if (n === 3) {
+        $('#summarySvc').textContent = state.service.name;
+        $('#summaryBarber').textContent = state.barber.name;
+        $('#summaryPrice').textContent = `${brl(state.service.price)} • ${state.service.duration} min`;
+        renderSlots();
+      }
+      updateStepIndicator();
+
+      const card = $('#bookingCard');
+      if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      card.focus({ preventScroll: true });
+    }
+
+    $$('[data-go-step]').forEach((b) => b.addEventListener('click', () => goToStep(Number(b.dataset.goStep))));
+
+    $('#resetBtn').addEventListener('click', () => {
+      Object.assign(state, { service: null, barber: null, time: null });
+      form.reset();
+      $$('.error-msg').forEach((m) => m.classList.add('hidden'));
+      form.classList.remove('hidden');
+      $('#step3Header').classList.remove('hidden');
+      $('#bookingSuccess').classList.add('hidden');
+      searchInput.value = '';
+      renderServices();
+      goToStep(1);
+    });
+
+    /* ===================== EQUIPE & AVALIAÇÕES ===================== */
+    $('#teamGrid').innerHTML = BARBERS.map((b) => `
+      <article class="reveal bg-brand-card border border-brand-border rounded-2xl p-6 text-center hover:border-brand-gold transition-all group">
+        <div class="w-20 h-20 rounded-full bg-brand-gold/20 border border-brand-gold text-brand-gold font-heading text-3xl flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform" aria-hidden="true">${b.initials}</div>
+        <h3 class="font-heading text-xl font-bold text-brand-text">${b.name}</h3>
+        <p class="text-xs text-brand-gold font-medium mb-2">${b.role}</p>
+        <p class="text-xs text-brand-muted">${b.bio}</p>
+      </article>`).join('');
+
+    $('#reviewsGrid').innerHTML = REVIEWS.map((r) => `
+      <figure class="reveal bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col">
+        <div class="text-brand-gold mb-3" aria-label="${r.stars} de 5 estrelas">${'★'.repeat(r.stars)}</div>
+        <blockquote class="text-sm text-brand-muted leading-relaxed flex-1">“${escapeHTML(r.text)}”</blockquote>
+        <figcaption class="mt-4 font-bold text-sm text-brand-text">${escapeHTML(r.name)}</figcaption>
+      </figure>`).join('');
+
+    /* ===================== EXTRAS ===================== */
+    // Links de WhatsApp
+    $('#floatWhats').href = waLink('Olá! Gostaria de mais informações.');
+    $('#contactWhats').href = waLink();
+
+    // Ano do rodapé
+    $('#year').textContent = new Date().getFullYear();
+
+    // Status "aberto agora"
+    (function openStatus() {
+      const now = new Date();
+      const h = now.getHours() + now.getMinutes() / 60;
+      const open = !CONFIG.closedWeekdays.includes(now.getDay()) && h >= CONFIG.openHour && h < CONFIG.closeHour;
+      $('#openStatus').textContent = open ? '• Aberto agora' : '• Fechado agora';
+      $('#openStatusDot').className = `w-2 h-2 rounded-full ${open ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`;
+    })();
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Animação de entrada (reveal)
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); revealObs.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    $$('.reveal').forEach((el) => revealObs.observe(el));
+
+    // Contadores animados
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        counterObs.unobserve(en.target);
+        if (reduceMotion) return;
+        const el = en.target, target = Number(el.dataset.target), start = performance.now(), dur = 1400;
+        const tick = (t) => {
+          const p = Math.min((t - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('pt-BR');
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    $$('.counter').forEach((el) => counterObs.observe(el));
+
+    // Link ativo no menu conforme a seção visível
+    const navLinks = $$('.nav-link');
+    const sectionObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => {
+          const on = a.getAttribute('href') === `#${en.target.id}`;
+          a.classList.toggle('text-brand-gold', on);
+          on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach((s) => sectionObs.observe(s));
+
+    /* ===================== INICIALIZAÇÃO ===================== */
+    renderServices();
+    updateStepIndicator();
+  })();
+  </script>
+</body>
+</html>
